@@ -276,8 +276,18 @@ export class AIAnalyzer {
       drums: predictionArray[1],
       bass: predictionArray[2],
       melody: predictionArray[3],
-      confidence: Math.max(...predictionArray)
+      confidence: this.getMaxValue(predictionArray)
     };
+  }
+
+  private getMaxValue(array: Float32Array): number {
+    let max = array[0];
+    for (let i = 1; i < array.length; i++) {
+      if (array[i] > max) {
+        max = array[i];
+      }
+    }
+    return max;
   }
 
   private getPrimaryStemType(classification: StemClassification): 'vocals' | 'drums' | 'bass' | 'melody' | 'unknown' {
