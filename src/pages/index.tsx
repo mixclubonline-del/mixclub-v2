@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import styles from '../styles/global.module.css';
 
 export default function Hero() {
@@ -8,7 +9,9 @@ export default function Hero() {
         We transform your sound — from bedroom to billboard.
       </h1>
       <div className={styles.buttons}>
-        <button>Enter The Lab</button>
+        <Link href="/Studio">
+          <button>Enter The Lab</button>
+        </Link>
         <button>Meet Prime</button>
       </div>
     </section>
