@@ -4,27 +4,27 @@ import { createClient } from '@supabase/supabase-js'
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('Missing Supabase environment variables. Please check your .env.local file.')
-  // Create a mock client for development
-  export const supabase = createClient(
-    'https://placeholder.supabase.co',
-    'placeholder-key'
-  )
-} else {
-  export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-    auth: {
-      autoRefreshToken: true,
-      persistSession: true,
-      detectSessionInUrl: true
-    },
-    realtime: {
-      params: {
-        eventsPerSecond: 10
+// Create Supabase client
+export const supabase = (!supabaseUrl || !supabaseAnonKey) 
+  ? (() => {
+      console.warn('Missing Supabase environment variables. Please check your .env.local file.')
+      return createClient(
+        'https://placeholder.supabase.co',
+        'placeholder-key'
+      )
+    })()
+  : createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: true
+      },
+      realtime: {
+        params: {
+          eventsPerSecond: 10
+        }
       }
-    }
-  })
-}
+    })
 
 // Database types (you can generate these with supabase gen types)
 export interface Database {
